@@ -12,8 +12,8 @@ void play_xo() {
     game.run();
 }
 void play_numerical() {
-    auto ui = std::make_shared<numericalConsoleUI>();
     auto board = std::make_shared<NumericalBoard>();
+    auto ui = std::make_shared<numericalConsoleUI>(board);
     auto players = ui->setup_players();
 
     bgf::GameEngine<int> game(board, players, ui);
