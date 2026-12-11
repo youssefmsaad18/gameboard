@@ -1,0 +1,23 @@
+// File with team details and who did which part of the code
+SECTION:        S(23,24),S(5,6)
+
+ZIP_FILE:      A3_S(5,6,23,24)_Part1_ TA:Esraa _20251500_20251504_20251310_20251374.zip
+
+
+ID1:           20251500
+NAME1:         Youssef Magdy Mahmoud
+FILES1:        Memory.h , Memory.cpp
+
+ID2:           20251504
+NAME2:         Youssef Mohamed Saad
+FILES2:        Numerical.h , Numerical.cpp
+
+ID3:           20251310
+NAME3:         Magued Cherif Mohammed
+FILES3:        Unified menu in main.cpp, testing that all games run correctly
+
+ID4:           20251374
+NAME4:         Mahmoud Magdy Kamel
+FILES4:        Memory.h , Memory.cpp
+
+GITHUB:        https://github.com/youssefmsaad18/gameboard

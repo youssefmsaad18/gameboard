@@ -1,5 +1,5 @@
 #pragma once
-
+ 
 #include <array>
 #include <iomanip>
 #include <iostream>
@@ -21,7 +21,7 @@ namespace bgf {
         RANDOM,
         AI
     };
-
+    
     enum class GameStatus {
         IN_PROGRESS,
         WIN,
@@ -269,9 +269,7 @@ namespace bgf {
         std::string status_message;
 
     public:
-        GameEngine(std::shared_ptr<Board<T>> b,
-            std::array<std::shared_ptr<Player<T>>, 2> p,
-            std::shared_ptr<UI<T>> u = nullptr)
+        GameEngine(std::shared_ptr<Board<T>> b,std::array<std::shared_ptr<Player<T>>, 2> p,std::shared_ptr<UI<T>> u = nullptr)
             : boardPtr(b), players(p), ui(u) {
             players[0]->set_board_ptr(boardPtr.get());
             players[1]->set_board_ptr(boardPtr.get());
