@@ -5,6 +5,8 @@
 #include "PyramidXO_Game.h"
 #include <iostream>
 
+#include "fourxfour.h"
+
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
     auto board = std::make_shared<XOBoard>();
@@ -34,6 +36,14 @@ void play_infinity() {
 void play_pyramid() {
     auto ui = std::make_shared<pyramidConsoleUI>();
     auto board = std::make_shared<pyramidBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_fourxfour() {
+    auto ui = std::make_shared<fourxfourConsoleUI>();
+    auto board = std::make_shared<fourxfourBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
@@ -73,6 +83,9 @@ int main() {
             case 4:
                 play_pyramid() ;
                 break ;
+            case 5 :
+                play_fourxfour() ;
+                break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
                 break;
