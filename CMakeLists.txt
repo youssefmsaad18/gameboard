@@ -14,4 +14,6 @@ add_executable(Assignment_3_Files_20261203T085846Z_1_001
         "Assignment-3 Files/Numerical_Game.h"
         "Assignment-3 Files/InfinityXO_Game.cpp"
         "Assignment-3 Files/InfinityXO_Game.h"
-        "Assignment-3 Files/PyramidXO_Game.cpp")
+        "Assignment-3 Files/PyramidXO_Game.cpp"
+        "Assignment-3 Files/fourxfour.cpp"
+        "Assignment-3 Files/fourxfour.h")
