@@ -3,8 +3,8 @@
 #include "Numerical_Game.h"
 #include "Memory_Game.h"
 #include <iostream>
-
 #include "FiveByFive_Game.h"
+#include "Word_Game.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -38,6 +38,14 @@ void play_FiveByFive() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_Word() {
+    auto ui = std::make_shared<WordConsoleUI>();
+    auto board = std::make_shared<WordBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 int main() {
     while (true) {
@@ -48,6 +56,7 @@ int main() {
             << "2. Numerical tik tak toe (3x3)\n"
             << "3. Memory tik tac toe (3x3)\n"
             << "4. 5x5 tik tac toe (5x5)\n"
+            << "5. Word tik tac toe (3x3)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -72,6 +81,9 @@ int main() {
                 break;
             case 4:
                 play_FiveByFive();
+                break;
+            case 5:
+                play_Word();
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
