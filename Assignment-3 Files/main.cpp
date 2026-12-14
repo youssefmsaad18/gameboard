@@ -2,6 +2,7 @@
 #include "XO_Game.h"
 #include "Numerical_Game.h"
 #include "InfinityXO_Game.h"
+#include "PyramidXO_Game.h"
 #include <iostream>
 
 void play_xo() {
@@ -30,15 +31,23 @@ void play_infinity() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_pyramid() {
+    auto ui = std::make_shared<pyramidConsoleUI>();
+    auto board = std::make_shared<pyramidBoard>();
+    auto players = ui->setup_players();
 
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
                 << "   FCAI Board Games Menu\n"
                 << "==============================\n"
                 << "1. Classic X-O (3x3)\n"
-                << "2. Numerical tik tak toe (3x3)\n"
-                << "3. Infinity tik tak toe (3x3)\n"
+                << "2. Numerical tic tac toe (3x3)\n"
+                << "3. Infinity tic tac toe (3x3)\n"
+                << "4. Pyramid tic tac toe \n"
                 << "0. Exit\n"
                 << "Choose a game: ";
 
@@ -61,7 +70,9 @@ int main() {
             case 3:
                 play_infinity();
                 break ;
-
+            case 4:
+                play_pyramid() ;
+                break ;
             default:
                 std::cout << "Invalid choice. Try again.\n";
                 break;

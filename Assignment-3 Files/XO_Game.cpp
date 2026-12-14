@@ -66,8 +66,7 @@ std::vector<bgf::Move<char>> XOBoard::get_valid_moves(char symbol) const {
         for (int j = 0; j < columns; ++j) {
             if (board[i][j] == BLANK) {
                 moves.emplace_back(i, j, symbol);
-            }
-        }
+            }        }
     }
     return moves;
 }
