@@ -58,6 +58,7 @@ int main() {
                 << "2. Numerical tic tac toe (3x3)\n"
                 << "3. Infinity tic tac toe (3x3)\n"
                 << "4. Pyramid tic tac toe \n"
+                << "5. 4x4 tic tac toe \n"
                 << "0. Exit\n"
                 << "Choose a game: ";
 

@@ -1,6 +1,7 @@
 #include "PyramidXO_Game.h"
 
 pyramidBoard::pyramidBoard() : bgf::Board<char>(3, 5, BLANK) {
+    board[0][0] = board[0][1] = board[0][3] = board[0][4] = board[1][0] = board[1][4] = '#';
 }
 
 bool pyramidBoard::update_board(const bgf::Move<char> &move) {
@@ -34,7 +35,7 @@ bool pyramidBoard::is_win(const bgf::Player<char> &player) const {
     char s = player.get_symbol();
     return (board[0][2] == s && board[1][1] == s && board[2][0] == s) ||
            (board[0][2] == s && board[1][3] == s && board[2][4] == s) ||
-           (board[0][0] == s && board[1][2] == s && board[2][2] == s) ||
+           (board[0][2] == s && board[1][2] == s && board[2][2] == s) ||
            (board[1][1] == s && board[1][2] == s && board[1][3] == s) ||
            (board[2][0] == s && board[2][1] == s && board[2][2] == s) ||
            (board[2][1] == s && board[2][2] == s && board[2][3] == s) ||
@@ -105,6 +106,7 @@ pyramidMinimaxPlayer::pyramidMinimaxPlayer(std::string name, char symbol) : bgf:
     std::move(name), symbol, bgf::PlayerType::AI) {
 }
 
+
 std::optional<bgf::Move<char> > pyramidMinimaxPlayer::choose_move() {
     const bgf::Board<char> *board = this->get_board_ptr();
     if (!board) return std::nullopt;
@@ -158,15 +160,41 @@ std::array<std::shared_ptr<bgf::Player<char> >, 2> pyramidConsoleUI::setup_playe
     };
 }
 
+void pyramidConsoleUI::display_board_matrix(const std::vector<std::vector<char> > &matrix) const {
+    if (matrix.empty()) return;
+    const int rows = matrix.size();
+    const int cols = matrix[0].size();
+
+    std::cout << "\n   ";
+    for (int j = 0; j < cols; ++j)
+        std::cout << "  " << j << " ";
+    std::cout << "\n";
+
+    auto border = [&](int i) {
+        std::cout << "   " << std::string(4 * (2 - i), ' ');
+        for (int j = 2 - i; j <= 2 + i; ++j) std::cout << "----";
+        std::cout << "-\n";
+    };
+
+    for (int i = 0; i < rows; ++i) {
+        border(i);
+        std::cout << std::setw(2) << i << " " << std::string(4 * (2 - i), ' ');
+        for (int j = 2 - i; j <= 2 + i; ++j) std::cout << "| " << matrix[i][j] << " ";
+        std::cout << "|\n";
+    }
+    border(rows - 1);
+    std::cout << std::endl;
+}
+
 std::optional<bgf::Move<char> > pyramidConsoleUI::get_human_move(const bgf::Player<char> &player) {
     int x, y;
     std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
-            << "), enter x and y (0 to 2): ";
+            << "), enter x (0-2) and y (0-4):  ";
 
-    while (!(std::cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
+    while (!(std::cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 4) {
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Invalid input. Please enter two numbers between 0 and 2: ";
+        std::cout << "Invalid input. Please enter two numbers between 0 and 2 for x and between 0 and 4 for y: ";
     }
 
     return bgf::Move<char>(x, y, player.get_symbol());

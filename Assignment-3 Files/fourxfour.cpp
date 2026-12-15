@@ -8,6 +8,7 @@ fourxfourBoard::fourxfourBoard() : bgf::Board<char>(4, 4, BLANK) {
 }
 
 bool fourxfourBoard::update_board(const bgf::Move<char> &move) {
+    if (!move.has_origin()) return false;
     int x = move.get_x();
     int fx = *move.get_from_x();
     int y = move.get_y();
@@ -27,13 +28,14 @@ bool fourxfourBoard::update_board(const bgf::Move<char> &move) {
 }
 
 bool fourxfourBoard::undo_move(const bgf::Move<char> &move) {
+    if (!move.has_origin()) return false;
     int x = move.get_x();
     int fx = *move.get_from_x();
     int y = move.get_y();
     int fy = *move.get_from_y();
     char sym = move.get_symbol();
-    if (!in_bounds(x, y) || board[x][y] != BLANK) { return false; }
-    if (!in_bounds(fx, fy) || board[fx][fy] != sym) { return false; }
+    if (!in_bounds(x, y) || board[x][y] != sym) return false;
+    if (!in_bounds(fx, fy) || board[fx][fy] != BLANK) return false;
 
     board[fx][fy] = sym;
     board[x][y] = BLANK;
@@ -99,8 +101,8 @@ int fourxfourMinimaxPlayer::minimax(bgf::Board<char> &sim_board, int depth, int 
     bgf::Player<char> self_probe(this->name, this->symbol, bgf::PlayerType::AI);
     bgf::Player<char> opp_probe("Opponent", opponent_symbol(), bgf::PlayerType::HUMAN);
 
-    if (sim_board.is_win(self_probe)) return 10 - depth;
-    if (sim_board.is_win(opp_probe)) return depth - 10;
+    if (sim_board.is_win(self_probe)) return 100 - depth;
+    if (sim_board.is_win(opp_probe)) return depth - 100;
     if (sim_board.is_draw(self_probe)) return 0;
     if (depth >= 10) return 0;
     if (is_maximizing) {
