@@ -27,7 +27,7 @@ bool MisereBoard::undo_move(const bgf::Move<char>& move) {
     int x = move.get_x();
     int y = move.get_y();
 
-    if (!in_bounds(x, y) || board[x][y] == BLANK) {
+    if (!in_bounds(x, y) || board[x][y] != move.get_symbol()) {
         return false;
     }
 
