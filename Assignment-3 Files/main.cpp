@@ -3,9 +3,19 @@
 #include "Numerical_Game.h"
 #include "Memory_Game.h"
 #include "SUS_Game.h"
+#include "FourInARow_Game.h"
 #include <iostream>
 
 #include "FiveByFive_Game.h"
+
+void play_fiar() {
+    auto ui = std::make_shared<FIARConsoleUI>();
+    auto board = std::make_shared<FIARBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 void play_sus() {
     auto ui = std::make_shared<SUSConsoleUI>();
@@ -58,6 +68,7 @@ int main() {
             << "3. Memory tik tac toe (3x3)\n"
             << "4. 5x5 tik tac toe (5x5)\n"
             << "5. SUS Game\n"
+            << "6. Four in a Row Game\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -85,6 +96,9 @@ int main() {
                 break;
             case 5:
                 play_sus();
+                break;
+            case 6:
+                play_fiar();
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";

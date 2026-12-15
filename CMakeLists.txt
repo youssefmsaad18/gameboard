@@ -18,4 +18,6 @@ add_executable(Assignment_3_Files_20261203T085846Z_1_001
         "Assignment-3 Files/FiveByFive_Game.cpp"
         "Assignment-3 Files/SUS_Game.h"
         "Assignment-3 Files/SUS_Game.cpp"
+        "Assignment-3 Files/FourInARow_Game.h"
+        "Assignment-3 Files/FourInARow_Game.cpp"
 )
